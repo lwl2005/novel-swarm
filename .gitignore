@@ -1,0 +1,14 @@
+node_modules
+out
+dist
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+release
+android
+.idea
+*.apk
+*.aab
+local.properties
