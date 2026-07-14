@@ -1,0 +1,90 @@
+{
+  "name": "xxs-novel-agent",
+  "version": "0.1.0",
+  "description": "OpenClaw-style desktop AI novel writing agent",
+  "main": "./out/main/index.js",
+  "author": "xxs",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "sync:version": "node scripts/sync-app-version.js",
+    "build:web": "node scripts/sync-app-version.js && vite build --config vite.mobile.config.ts",
+    "cap:sync": "npx cap sync android",
+    "mobile:sync": "npm run build:web && npx cap sync android",
+    "mobile:add": "npx cap add android",
+    "mobile:open": "npx cap open android",
+    "mobile:apk": "npm run mobile:sync && node scripts/build-android-apk.js",
+    "mobile:apk:debug": "npm run mobile:sync && node scripts/build-android-apk.js --debug",
+    "dist": "npm run build && electron-builder --win --x64",
+    "dist:dir": "npm run build && electron-builder --win --x64 --dir",
+    "dist:portable": "npm run build && electron-builder --win --x64 -c.win.target=portable"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.4.1",
+    "@capacitor/app": "^8.1.0",
+    "@capacitor/core": "^8.4.1",
+    "@capacitor/dialog": "^8.0.1",
+    "@capacitor/filesystem": "^8.1.2",
+    "@capacitor/keyboard": "^8.0.5",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/status-bar": "^8.0.2",
+    "@capawesome/capacitor-file-picker": "^8.0.3",
+    "fflate": "^0.8.3",
+    "openai": "^4.104.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "uuid": "^11.1.0",
+    "yaml": "^2.7.1",
+    "zustand": "^5.0.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.4.1",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "autoprefixer": "^10.4.21",
+    "electron": "^35.2.1",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^3.1.0",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.3"
+  },
+  "build": {
+    "appId": "com.xxs.novel-agent",
+    "productName": "小说Agent",
+    "copyright": "Copyright © 2025 xxs",
+    "directories": {
+      "output": "dist_electron",
+      "buildResources": "build"
+    },
+    "publish": null,
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

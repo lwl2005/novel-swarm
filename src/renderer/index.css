@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #161412;
+  --panel: #1a1815;
+  --panel-2: #221f1b;
+  --line: rgba(212, 196, 160, 0.1);
+  --text: #efe9dc;
+  --muted: #9a917f;
+  --accent: #b8953d;
+  /* 由 useViewport 写入真实视口逻辑宽高，默认回退 */
+  --app-vw: 100vw;
+  --app-vh: 100vh;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  height: 100dvh;
+  max-height: var(--app-vh, 100dvh);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.01em;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 细滚动条，不抢戏 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 159, 140, 0.28);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 159, 140, 0.45);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.prose-preview {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.75;
+  font-size: 13.5px;
+  color: #e8e2d6;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-8 min-h-8 items-center justify-center gap-1 rounded-md px-2.5 text-[12px] transition-colors disabled:opacity-40;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  @media (max-width: 767px) {
+    .btn {
+      @apply min-h-10;
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+      opacity: 0.92;
+    }
+  }
+  .btn-ghost {
+    @apply btn text-ink-200 hover:bg-white/[0.04] hover:text-ink-50;
+  }
+  .btn-soft {
+    @apply btn border border-paper-line bg-white/[0.03] text-ink-100 hover:bg-white/[0.06];
+  }
+  .btn-primary {
+    @apply btn bg-accent font-medium text-ink-950 hover:bg-accent-soft;
+  }
+  .btn-danger {
+    @apply btn border border-red-400/30 text-red-200/90 hover:bg-red-500/10;
+  }
+  .field {
+    @apply w-full rounded-md border border-paper-line bg-ink-950/60 px-3 py-2 text-sm text-ink-50 outline-none placeholder:text-ink-400 focus:border-accent/40;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .panel-title {
+    @apply px-3 py-2 text-[11px] font-medium tracking-wide text-ink-300;
+  }
+  .nav-tab {
+    @apply rounded-md px-2.5 py-1 text-[12px] text-ink-300 transition-colors hover:text-ink-50;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .nav-tab-active {
+    @apply nav-tab bg-white/[0.06] text-ink-50;
+  }
+}
+
+/* 安全区工具类 */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.safe-pb-nav {
+  /* 底栏约 3.5rem + 系统安全区 */
+  padding-bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* 手机滚动/点击：减 300ms 延迟感、防橡皮筋牵连、列表惯性 */
+@media (max-width: 767px) {
+  html,
+  body {
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+  }
+  button,
+  [role='button'],
+  a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .overflow-y-auto,
+  .overflow-auto {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+}
